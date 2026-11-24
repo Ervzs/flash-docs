@@ -6,7 +6,7 @@ from django.db import transaction
 from pydantic import ValidationError
 from pypdf import PdfReader
 
-from .models import Document, Flashcard
+from .models import Document, FlashCard
 from .prompts import SYSTEM_PROMPT, build_user_prompt
 from .schemas import GeneratedCards
 
@@ -53,9 +53,9 @@ def generate_cards(text: str) -> GeneratedCards:
 @transaction.atomic
 def save_document(title: str, generated: GeneratedCards) -> Document:
     document = Document.objects.create(title=title)
-    Flashcard.objects.bulk_create(
+    FlashCard.objects.bulk_create(
         [
-            Flashcard(document=document, question=card.question, answer=card.answer)
+            FlashCard(document=document, question=card.question, answer=card.answer)
             for card in generated.cards
         ]
     )

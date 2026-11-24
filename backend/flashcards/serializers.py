@@ -1,16 +1,16 @@
 from rest_framework import serializers
 
-from .models import Document, Flashcard
+from .models import Document, FlashCard
 
 
-class FlashcardSerializer(serializers.ModelSerializer):
+class FlashCardSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Flashcard
+        model = FlashCard
         fields = ["id", "question", "answer"]
 
 
 class DocumentSerializer(serializers.ModelSerializer):
-    flashcard_set = FlashcardSerializer(many=True, read_only=True)
+    flashcard_set = FlashCardSerializer(many=True, read_only=True)
 
     class Meta:
         model = Document

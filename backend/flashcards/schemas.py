@@ -12,5 +12,5 @@ class GeneratedCard(BaseModel):
             raise ValueError("must not be blank")
         return value
     
-class GeneratedCard(BaseModel):
+class GeneratedCards(BaseModel):
     cards: list[GeneratedCard] = Field(min_length=1)
