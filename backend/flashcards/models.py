@@ -8,7 +8,7 @@ class Document(models.Model):
     def __str__(self):
         return self.title
     
-class Flashcard(models.Model):
+class FlashCard(models.Model):
     document = models.ForeignKey(
         Document, 
         on_delete=models.CASCADE
