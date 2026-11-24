@@ -1,7 +1,5 @@
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-MAX_CARDS = 20
-
 class GeneratedCard(BaseModel):
     question: str = Field(min_length=5, max_length=300)
     answer: str = Field(min_length=5, max_length=300)
@@ -14,4 +12,5 @@ class GeneratedCard(BaseModel):
             raise ValueError("must not be blank")
         return value
     
-    
+class GeneratedCard(BaseModel):
+    cards: list[GeneratedCard] = Field(min_length=1)
