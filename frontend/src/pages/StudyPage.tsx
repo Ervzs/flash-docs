@@ -28,11 +28,11 @@ export default function StudyPage() {
       </Link>
       <h1 className="my-4 text-xl font-bold">{doc.title}</h1>
       <div className="px-12">
-        <Carousel>
+        <Carousel opts={{ loop: true }}>
           <CarouselContent>
-            {doc.flashcard_set.map((card) => (
+            {doc.flashcard_set.map((card, index) => (
               <CarouselItem key={card.id}>
-                <FlipCard card={card} />
+                <FlipCard card={card} number={index+1}/>
               </CarouselItem>
             ))}
           </CarouselContent>

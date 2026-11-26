@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Flashcard } from "@/types"
 
-export default function FlipCard({ card }: { card: Flashcard }) {
+export default function FlipCard({ card, number }: { card: Flashcard; number: number }) {
   const [flipped, setFlipped] = useState(false)
 
   return (
@@ -16,7 +16,7 @@ export default function FlipCard({ card }: { card: Flashcard }) {
     >
       <CardHeader>
         <CardTitle>
-          {flipped ? "Answer" : "Question"} #{card.id}
+          {flipped ? "Answer" : "Question"} #{number}
         </CardTitle>
       </CardHeader>
       <CardContent className="flex min-h-48 items-center justify-center text-center text-lg">
