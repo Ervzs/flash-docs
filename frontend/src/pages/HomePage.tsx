@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { getDocuments, uploadDocument } from "@/api"
+import { getDocuments, uploadDocument, deleteDocument } from "@/api"
 import type { Doc } from "@/types"
 
 export default function HomePage() {
@@ -28,6 +28,11 @@ export default function HomePage() {
     }
   }
 
+  const handleDeleteDocument = async (id: number) => {
+    await deleteDocument(id);
+    setDocuments((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return (
     <div className="mx-auto max-w-xl space-y-6 p-8">
       <h1 className="text-2xl font-bold">Flashcard Generator</h1>
@@ -46,10 +51,15 @@ export default function HomePage() {
 
       <ul className="space-y-2">
         {documents.map((doc) => (
-          <li key={doc.id}>
+          <li key={doc.id} className="flex items-center justify-between gap-4">
             <Link className="underline" to={`/documents/${doc.id}`}>
               {doc.title}
             </Link>
+            <button
+              type="button"
+              onClick={() => handleDeleteDocument(doc.id)}>
+              Delete
+            </button>
           </li>
         ))}
       </ul>

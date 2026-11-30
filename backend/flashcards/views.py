@@ -6,7 +6,7 @@ from .serializers import DocumentSerializer
 from .services import create_document_from_file
 
 
-class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
+class DocumentViewSet(viewsets.ModelViewSet):
     queryset = Document.objects.all()
     serializer_class = DocumentSerializer
 

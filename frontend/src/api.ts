@@ -14,3 +14,6 @@ export const uploadDocument = (file: File) => {
   formData.append("file", file)
   return api.post<Doc>("/documents/", formData).then((res) => res.data)
 }
+
+export const deleteDocument = (id: number) =>
+  api.delete(`/documents/${id}/`).then((res) => res.data)
