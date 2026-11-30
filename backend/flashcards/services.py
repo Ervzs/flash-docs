@@ -25,13 +25,20 @@ def generate_cards(text: str) -> GeneratedCards:
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": build_user_prompt(text)},
     ]
+    NUM_CTX = 65536
 
     for attempt in range(1, MAX_ATTEMPTS + 1):
         response = ollama.chat(
+            options={"num_ctx": NUM_CTX},
             model=settings.OLLAMA_MODEL,
             messages=messages,
             format=GeneratedCards.model_json_schema(),
         )
+        
+        total = response.prompt_eval_count + response.eval_count
+        print(f"prompt {response.prompt_eval_count} + reply {response.eval_count} = {total} of {NUM_CTX}")
+        print("done_reason:", response.done_reason)
+        
         content = response.message.content
 
         try:
@@ -64,5 +71,6 @@ def save_document(title: str, generated: GeneratedCards) -> Document:
 
 def create_document_from_file(uploaded_file) -> Document:
     text = extract_text(uploaded_file)
+    print("text end:", text[-300:])
     generated = generate_cards(text)
     return save_document(uploaded_file.name, generated)
