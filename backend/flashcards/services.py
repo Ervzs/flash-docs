@@ -29,9 +29,10 @@ def generate_cards(text: str) -> GeneratedCards:
 
     for attempt in range(1, MAX_ATTEMPTS + 1):
         response = ollama.chat(
-            options={"num_ctx": NUM_CTX},
+            options={"num_ctx": NUM_CTX, "temperature": 0.3},
             model=settings.OLLAMA_MODEL,
             messages=messages,
+            think=True,
             format=GeneratedCards.model_json_schema(),
         )
         
