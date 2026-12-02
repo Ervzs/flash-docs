@@ -40,7 +40,7 @@ export default function HomePage() {
       <div className="flex items-center gap-4">
         <input
           type="file"
-          accept=".pdf"
+          accept=".pdf, .md"
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
         />
         <Button onClick={handleUpload} disabled={!file || loading}>

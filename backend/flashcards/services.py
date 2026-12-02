@@ -5,6 +5,7 @@ from django.conf import settings
 from django.db import transaction
 from pydantic import ValidationError
 from pypdf import PdfReader
+from pathlib import Path
 
 from .models import Document, FlashCard
 from .prompts import SYSTEM_PROMPT, build_user_prompt
@@ -16,8 +17,14 @@ MAX_ATTEMPTS = 3
 
 
 def extract_text(uploaded_file) -> str:
-    reader = PdfReader(uploaded_file)
-    return "\n".join(page.extract_text() or "" for page in reader.pages)
+    extension = Path(uploaded_file.name).suffix.lower()
+
+    if extension == ".pdf":
+        reader = PdfReader(uploaded_file)
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+    if extension == ".md":
+        return uploaded_file.read().decode("utf-8")
+    raise ValueError("Unsupported file type. Use PDF or MD.")
 
 
 def generate_cards(text: str) -> GeneratedCards:
